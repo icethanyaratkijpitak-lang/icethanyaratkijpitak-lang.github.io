@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>เครื่องคิดเลข</title>
+    <style>
+        body {
+            background: #f4f4f4;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .calculator {
+            background: #fff;
+            padding: 24px 18px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+            width: 320px;
+        }
+        .display {
+            background: #222;
+            color: #fff;
+            font-size: 2.2em;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: right;
+            margin-bottom: 18px;
+            min-height: 48px;
+            letter-spacing: 1px;
+            overflow-x: auto;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        button {
+            font-size: 1.2em;
+            padding: 18px 0;
+            border: none;
+            border-radius: 8px;
+            background: #e0e1e6;
+            color: #222;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button.operator {
+            background: #ffb74d;
+            color: #fff;
+        }
+        button.equal {
+            background: #4caf50;
+            color: #fff;
+            grid-column: span 2;
+        }
+        button.clear {
+            background: #e57373;
+            color: #fff;
+        }
+        button:active {
+            background: #bdbdbd;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="inputValue('(')">(</button>
+            <button onclick="inputValue(')')">)</button>
+            <button class="operator" onclick="inputValue('/')">÷</button>
+            <button onclick="inputValue('7')">7</button>
+            <button onclick="inputValue('8')">8</button>
+            <button onclick="inputValue('9')">9</button>
+            <button class="operator" onclick="inputValue('*')">×</button>
+            <button onclick="inputValue('4')">4</button>
+            <button onclick="inputValue('5')">5</button>
+            <button onclick="inputValue('6')">6</button>
+            <button class="operator" onclick="inputValue('-')">−</button>
+            <button onclick="inputValue('1')">1</button>
+            <button onclick="inputValue('2')">2</button>
+            <button onclick="inputValue('3')">3</button>
+            <button class="operator" onclick="inputValue('+')">+</button>
+            <button onclick="inputValue('0')">0</button>
+            <button onclick="inputValue('.')">.</button>
+            <button class="equal" onclick="calculateResult()">=</button>
+        </div>
+    </div>
+    <script>
+        let display = document.getElementById('display');
+        let currentInput = '0';
+
+        function inputValue(val) {
+            if (currentInput === '0' && val !== '.') {
+                currentInput = val;
+            } else {
+                currentInput += val;
+            }
+            display.textContent = currentInput;
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            display.textContent = currentInput;
+        }
+
+        function calculateResult() {
+            try {
+                let result = eval(currentInput.replace(/÷/g, '/').replace(/×/g, '*'));
+                currentInput = result.toString();
+                display.textContent = currentInput;
+            } catch {
+                display.textContent = 'Error';
+                currentInput = '0';
+            }
+        }
+    </script>
+</body>
+</html>
